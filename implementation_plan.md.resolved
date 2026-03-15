@@ -1,0 +1,40 @@
+# Online Quiz Website Implementation Plan
+
+The goal is to build an interactive, high-quality Online Quiz Website for "Software Architecture and Design". We will use vanilla HTML, CSS, and JS to minimize dependencies and ensure fast load times, while utilizing modern design best practices (glassmorphism, vibrant gradients, and dynamic animations) to create a premium UI.
+
+## User Review Required
+No major architectural decisions require review. Please confirm if you have any specific color themes in mind; otherwise, I will use a modern dark theme with vibrant purple/blue accents.
+
+## Proposed Changes
+We will create these files in `c:\Users\School\OneDrive\Desktop\SAD project`:
+
+### Frontend Subsystem
+#### [NEW] `index.html`
+Will contain the semantic HTML structure:
+- Navigation bar
+- Main container with different screens (`start-screen`, `quiz-screen`, `result-screen`)
+
+#### [NEW] `style.css`
+Will contain the modern CSS aesthetics:
+- CSS variables for theme colors and spacing
+- Reset and base typography (Google Fonts like Inter)
+- Glassmorphic card styling for the quiz container
+- Smooth transitions for button hovers, answer selection, and screen changes
+- Responsive design for mobile and desktop
+
+#### [NEW] `script.js`
+Will contain the vanilla JavaScript logic:
+- Question array for "Software Architecture and Design"
+- State variables (current question index, score, selected answer)
+- DOM element references and event listeners
+- Logic for rendering questions, handling submissions, scoring, and restarting.
+
+## Verification Plan
+
+### Automated Tests
+As this is a vanilla JS application without a bundler, we won't have standard unit testing frameworks installed. However, we can use the `run_command` tool to lint JavaScript using standard tools if needed, or primarily rely on manual/browser verification.
+
+### Manual Verification
+1. We will verify the UI renders correctly with the required aesthetics.
+2. We will click through the entire quiz flow (Start -> Select Answers -> Submit -> View Results -> Restart) to ensure correct functionality (score calculation, navigation).
+3. We will check responsiveness by resizing the browser constraints.

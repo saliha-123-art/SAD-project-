@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Architecture & Design Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Navigation Menu (FR11) -->
+    <nav class="navbar">
+        <div class="nav-logo">SAD Quiz</div>
+        <ul class="nav-links">
+            <li><a href="#" id="nav-home">Home</a></li>
+            <li><a href="#" id="nav-docs">Documentation</a></li>
+        </ul>
+    </nav>
+
+    <main class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <h1 class="quiz-title">Software Architecture<br>and Design</h1> <!-- FR1 -->
+            <p class="quiz-subtitle">Test your knowledge on Chapter 1 concepts.</p>
+            <button id="start-btn" class="btn primary-btn">Start Quiz</button> <!-- FR9 -->
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <span id="question-tracker">Question 1/10</span>
+                <span id="score-tracker">Score: 0</span>
+            </div>
+            <div class="question-container">
+                <h2 id="question-text">Question text goes here</h2> <!-- FR2 -->
+            </div>
+            <div id="options-container" class="options-grid">
+                <!-- Answer Options (FR3) are injected here -->
+            </div>
+            <div class="action-row">
+                <button id="submit-btn" class="btn secondary-btn" disabled>Submit Answer</button> <!-- FR5 -->
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+            <div class="trophy-icon">🏆</div>
+            <h2 class="result-title">Quiz Completed!</h2>
+            <div class="score-display">
+                <span class="score-text">Your Score:</span> <!-- FR7 -->
+                <span id="final-score" class="score-number">0/10</span>
+            </div>
+            <p id="score-message" class="score-message"></p>
+            <button id="restart-btn" class="btn primary-btn">Restart Quiz</button> <!-- FR10 -->
+            <button id="view-answers-btn" class="btn secondary-btn" style="margin-top: 10px;">Review Correct
+                Answers</button> <!-- FR8 -->
+            <button id="review-docs-btn" class="btn secondary-btn" style="margin-top: 10px;">Read Documentation
+                Review</button>
+        </section>
+
+        <!-- Review Screen (Optional FR8) -->
+        <section id="review-screen" class="screen">
+            <h2>Review Answers</h2>
+            <div id="review-container" class="review-list"></div>
+            <button id="back-to-result-btn" class="btn primary-btn">Back to Results</button>
+        </section>
+
+        <!-- Docs Screen -->
+        <section id="docs-screen" class="screen">
+            <h2 class="result-title" style="margin-bottom: 1rem;">Chapter 1: Introduction to Software Design</h2>
+            <div class="docs-content review-list"
+                style="text-align: left; max-height: 50vh; overflow-y: auto; padding-right: 15px; margin-bottom: 2rem;">
+                <h3>1. Architecture vs Design</h3>
+                <p><strong>What comes first: Design or Architecture?</strong></p>
+                <p>Consider the architecture of an office building compared with its interior design.</p>
+
+                <h4>Architecture</h4>
+                <p>The architecture provides structures such as:</p>
+                <ul>
+                    <li>Rooms</li>
+                    <li>Staircases</li>
+                    <li>Basic services such as water, heating, ventilation, and air conditioning.</li>
+                </ul>
+                <p>It is a plan for the structure of something.<br>Its scope is the whole building.</p>
+
+                <h4>Design</h4>
+                <p>The interior design provides:</p>
+                <ul>
+                    <li>Interior materials</li>
+                    <li>Decorations and art</li>
+                    <li>Flooring</li>
+                    <li>Furniture</li>
+                    <li>Additional services such as coffee stations and kitchens.</li>
+                </ul>
+                <p>It is a plan to create something.<br>Design uses and aligns with architecture.<br>Its scope is parts
+                    of the building.</p>
+
+                <h3>2. Introduction</h3>
+                <h4>Software Requirements</h4>
+                <ul>
+                    <li>State “what” the software should do, but not “how”.</li>
+                    <li>Requirements can be: Functional, Non-functional</li>
+                </ul>
+                <h4>Software Architecture</h4>
+                <ul>
+                    <li>Describes what, where and why, but not how.</li>
+                    <li>A high-level view that documents: Main software components, Interaction between components.</li>
+                    <li>It is very abstract and deliberately hides details.</li>
+                </ul>
+                <h4>Software Design</h4>
+                <ul>
+                    <li>It is the “how” of the software development process.</li>
+                    <li>Design explains how to build a system.</li>
+                    <li>It specifies: Different parts of the software, How they fit together.</li>
+                </ul>
+
+                <h3>3. Example: Architecture of an E-commerce System</h3>
+                <h4>1. Client & Edge Layer (The Entrance)</h4>
+                <p>Everything starts with users (Web, Mobile, Tablet). Components include:</p>
+                <ul>
+                    <li><strong>Load Balancer:</strong> Works like a traffic controller. Ensures no server is
+                        overloaded. Sends requests to the healthiest available worker.</li>
+                    <li><strong>Global CDN:</strong> Works like a local store branch. Stores images and videos on
+                        servers close to the user. Makes websites load faster.</li>
+                    <li><strong>Web Application Firewall (WAF):</strong> Works like a security guard. Blocks hackers and
+                        bots before they reach the system.</li>
+                </ul>
+                <h4>2. API Gateway (The Brain)</h4>
+                <p>Before a request reaches a service, it goes through the API Gateway. Functions include:</p>
+                <ul>
+                    <li><strong>Authentication:</strong> Checks whether the user is logged in.</li>
+                    <li><strong>Rate Limiting:</strong> Prevents one user from sending too many requests and crashing
+                        the system.</li>
+                    <li><strong>Routing:</strong> Routes requests to the correct service. (Example: /products → Catalog
+                        Service, /pay → Payment Service)</li>
+                </ul>
+                <h4>3. Microservices (The Workers)</h4>
+                <p>Each service is an independent application.</p>
+                <ul>
+                    <li><strong>Identity Service:</strong> Manages User profiles, Passwords</li>
+                    <li><strong>Catalog Service:</strong> Stores Product names, Descriptions, Prices</li>
+                    <li><strong>Order & Inventory Service:</strong> Ensures Products are not sold when out of stock.
+                    </li>
+                    <li><strong>Payment Service:</strong> Highly secure system. Communicates with banks (e.g., Stripe or
+                        PayPal).</li>
+                </ul>
+                <h4>4. Asynchronous Message Broker (The Post Office)</h4>
+                <p>Allows services to communicate using messages instead of direct interaction.<br>Example: When an
+                    order is placed: Order Service sends message: “Order #123 was paid.”<br>Other services react:
+                    Notification Service → Sends email, Inventory Service → Updates stock.</p>
+                <p>Technologies used: Kafka, RabbitMQ</p>
+                <h4>5. Data Persistence (The Memory)</h4>
+                <p>Different types of databases are used for different purposes.</p>
+                <ul>
+                    <li><strong>Relational Database (SQL):</strong> Used for Orders, Payments. Characteristics: Very
+                        strict, 100% accuracy required.</li>
+                    <li><strong>NoSQL Database:</strong> Used for Product catalog. Characteristics: Flexible, Handles
+                        millions of products.</li>
+                    <li><strong>Search Engine (Elasticsearch):</strong> Used for Fast searching. Example: typing “shue”
+                        still finds “shoes.”</li>
+                    <li><strong>In-Memory Cache (Redis):</strong> Stores temporary data such as Shopping carts. Provides
+                        very fast access.</li>
+                </ul>
+                <h4>6. Observability (The Health Monitor)</h4>
+                <p>Monitoring and logging systems inform engineers about: Site is slow in Europe, Payment service failed
+                    several times, Servers are running out of space.</p>
+
+                <h3>4. Software Design Overview</h3>
+                <p>Software design is an iterative process where requirements are translated into a blueprint for
+                    constructing software.</p>
+                <p>Key Points:<br>Initially the blueprint shows a holistic view of the software.<br>During the design
+                    process, software specifications are transformed into design models.<br>Design models describe: Data
+                    structures, System architecture, Interfaces, Components.<br>Each design product is reviewed for
+                    quality before moving to the next development phase.<br>At the end of the design process: A design
+                    model, A design specification document are produced.</p>
+
+                <h3>5. Software Design as Process and Model</h3>
+                <p>Software design is both: A process, A model.</p>
+                <p>It starts by representing the entire system. Example: A 3D model of a house.<br>Gradually the model
+                    becomes more detailed until every part of the system can be constructed.</p>
+
+                <h3>6. Two Main Design Steps</h3>
+                <h4>1. Preliminary Design</h4>
+                <p>Transforms requirements into: Data architecture, Software architecture. These serve as the basis for
+                    final design.</p>
+                <h4>2. Detailed Design</h4>
+                <p>Focuses on: Refining architecture, Creating detailed data structures, Designing algorithms.</p>
+
+                <h3>7. Four Design Models</h3>
+                <p>To develop a complete design specification, four models are needed:<br>Data Design, Architectural
+                    Design, Procedural Design, Interface Design.</p>
+
+                <h3>8. Data Design (Class Design)</h3>
+                <p>First design activity. Goal: Create less complex, Modular, Efficient program structure.</p>
+                <p>Examples: Entity Relationship Diagrams, Data Dictionary, Abstract Data Types, Data Structures.</p>
+                <p>Information models from the analysis phase are transformed into data structures for implementation.
+                </p>
+
+                <h3>9. Architectural Design (System Design)</h3>
+                <p>Defines: Overall system structure, Main components (subsystems or modules), Relationships between
+                    components, Distribution of components.</p>
+
+                <h3>10. Procedural / Component Design</h3>
+                <p>Transforms structural components into procedural descriptions.<br>Describes how components will be
+                    implemented using: Programming languages, Design notations.<br>Examples: Graphical methods (DFD,
+                    Flowcharts), Tabular methods (Decision tables).</p>
+
+                <h3>11. Interface Design</h3>
+                <p>Describes how the software communicates with: Other systems, End users.</p>
+
+                <h3>12. Software Design Activities</h3>
+                <p>Design phase is the most important phase in software engineering.<br>Main activities include:
+                    Architectural design, Abstract specification, Interface design, Component design, Data structure
+                    design, Algorithm design.</p>
+
+                <h3>13. Stages of Design</h3>
+                <ol>
+                    <li><strong>Problem Understanding:</strong> Study the problem from different angles.</li>
+                    <li><strong>Identify Solutions:</strong> Evaluate different possible solutions.</li>
+                    <li><strong>Describe Solution Abstractions:</strong> Use graphical or formal descriptions.</li>
+                    <li><strong>Refine the Design:</strong> Repeat the process until design reaches primitive
+                        implementation level.</li>
+                </ol>
+
+                <h3>14. Design Strategies</h3>
+                <p><strong>Functional Design:</strong> System designed from functional viewpoint. System state is
+                    centralized and shared. Produces: Hierarchy of tasks.</p>
+                <p><strong>Object-Oriented Design:</strong> System viewed as interacting objects. State is
+                    decentralized. Each object manages its own state. Objects communicate through messages. Produces:
+                    Hierarchy of objects.</p>
+
+                <h3>15. Objectives of Software Design</h3>
+                <p>Design must: Implement explicit requirements from analysis model. Support implicit requirements
+                    requested by customers. Provide clear guidance for developers and testers. Provide a complete system
+                    picture.<br>The design must cover: Data, Functions, Behavior.</p>
+
+                <h3>16. Characteristics of Good Design</h3>
+                <p>Good design produces software that is: Correct (does what it should), Robust (tolerates faulty data),
+                    Flexible (adapts to changing requirements), Reusable (reduces development cost), Efficient (uses CPU
+                    and memory well), Reliable (fewer bugs), Usable (easy interface).</p>
+
+                <h3>17. Software Design Approaches</h3>
+                <p><strong>Top-Down Design:</strong> Start with the entire system, Break it into subsystems, Continue
+                    decomposition until smallest components are reached.</p>
+                <p><strong>Bottom-Up Design:</strong> Start with low-level reusable components, Combine them to form
+                    higher-level systems.</p>
+                <p><strong>Hybrid Design:</strong> Combination of top-down and bottom-up. Top-down → good system
+                    structure. Bottom-up → reusable components.</p>
+
+                <h3>18. Design Principles</h3>
+                <p>Avoid tunnel vision; consider multiple solutions. Design must be traceable to requirements. Do not
+                    reinvent the wheel; use design patterns. Minimize distance between software design and real-world
+                    problem. Maintain uniformity and integration. Design should accommodate change.</p>
+
+                <h3>19. Additional Design Principles</h3>
+                <p>Software should degrade gracefully when errors occur. Design is not coding. Design should be
+                    evaluated continuously for quality. Design reviews should focus on major conceptual errors.</p>
+
+                <h3>20. Design Considerations</h3>
+                <p>Important aspects include: Compatibility, Extensibility, Modularity, Fault tolerance,
+                    Maintainability, Reliability, Reusability, Robustness, Security, Usability, Portability,
+                    Scalability, Performance.</p>
+
+                <h3>21. User Interface Design</h3>
+                <p>The User Interface (UI) is the first impression of a software system. Functions of UI: Accept user
+                    input, Display output.</p>
+                <p>A good UI: Attracts users, Helps users understand the system, Prevents errors.</p>
+                <p>Two types of UI: Text-based (Command line), Graphical User Interface (GUI).</p>
+
+                <h3>22. Graphical User Interface (GUI)</h3>
+                <p>GUI uses pictures and graphics. Also called WIMP interface: Windows, Icons, Menus, Pointers.</p>
+
+                <h3>23. Elements of UI</h3>
+                <p>Four elements must be analyzed: Users, Tasks, Content, Work environment.</p>
+
+                <h3>24. Levels of UI Design</h3>
+                <ul>
+                    <li><strong>Conceptual Level:</strong> Defines entities and user actions. (Example: Characters,
+                        Paragraphs, Copy / Paste)</li>
+                    <li><strong>Semantic Level:</strong> Defines system functions and parameters.</li>
+                    <li><strong>Syntactic Level:</strong> Defines sequences of inputs and outputs.</li>
+                    <li><strong>Lexical Level:</strong> Defines how actions are performed using hardware. (Example:
+                        Selecting text with mouse)</li>
+                </ul>
+
+                <h3>25. Steps of UI Design</h3>
+                <p>Define UI objects and actions. Define events causing interface changes. Define how users interpret
+                    system state. Describe interface appearance.</p>
+
+                <h3>26. UI Development Process</h3>
+                <p>The UI design process follows an iterative spiral model. Main activities: Interface Analysis,
+                    Interface Design, Interface Construction, Interface Validation.</p>
+
+                <h3>27. User Interface Models</h3>
+                <p>Four models are used:</p>
+                <ul>
+                    <li><strong>User Model:</strong> Profiles of users: Novices, Knowledgeable intermittent users,
+                        Knowledgeable frequent users.</li>
+                    <li><strong>Design Model:</strong> Implementation of user requirements.</li>
+                    <li><strong>Mental Model:</strong> User’s understanding of the system.</li>
+                    <li><strong>Implementation Model:</strong> Actual interface appearance and documentation.</li>
+                </ul>
+
+                <h3>28. UI Design Considerations</h3>
+                <p>Important guidelines: User-centered design, Simple and intuitive interface, Give users control,
+                    Provide feedback for actions, Transparency, Progressive disclosure, Consistency, Integration with
+                    other software, Component-oriented design, Customizable interface, Reduce user memory load, Separate
+                    UI from system logic.</p>
+            </div>
+            <button id="back-from-docs-btn" class="btn primary-btn">Back to Home</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
